@@ -1,48 +1,46 @@
 # MyWallet
 
-Все дисконтные карты под рукой: сохраняйте номера и фотографии карт,
-показывайте штрихкоды на кассе и быстро находите нужный магазин.
+Keep your loyalty cards in one place. Save card numbers and photos, show
+barcodes at checkout, and quickly find the card you need.
 
-## Возможности
+## Features
 
-- Добавление карты вручную, сканированием или с фотографии.
-- Штрихкоды и QR-коды для предъявления на кассе.
-- Фотографии лицевой и обратной стороны карты.
-- Подсказка магазина по названию или сайту на фотографии.
-- Поиск, избранное, изменение порядка и цвета карт.
-- Русский и английский интерфейс.
+- Add cards manually, scan them with your camera, or use a photo.
+- Display barcodes and QR codes at checkout.
+- Save photos of the front and back of each card.
+- Get store suggestions from names or websites recognized in a photo.
+- Search, mark favorites, reorder cards, and choose their colors.
+- Use the app in English or Russian.
 
-Приложение работает без регистрации. Распознавание выполняется на устройстве;
-модели распознавания доступны без интернета. Магазины обозначаются названиями
-и буквенными значками.
+No registration is required. Recognition runs on your device, with bundled
+models available offline. Stores are shown with their names and letter icons.
 
-## Как пользоваться
+## Getting started
 
-1. Нажмите кнопку добавления карты и выберите удобный способ ввода.
-2. Проверьте магазин, номер и формат кода перед сохранением.
-3. Откройте сохранённую карту и покажите её код на кассе.
+1. Tap the add card button and choose how to enter your card.
+2. Check the store, card number, and code format before saving.
+3. Open a saved card and show its code at checkout.
 
-Если код не распознался, введите номер вручную и выберите формат,
-соответствующий оригинальной карте. Поиск поможет найти магазин,
-а избранное — держать часто используемые карты рядом.
+If scanning does not recognize the code, enter the number manually and choose
+the format that matches the original card. Use search to find a store and
+favorites to keep frequently used cards close at hand.
 
-## Ваши данные
+## Your data
 
-Карты и импортированные фотографии хранятся в закрытом каталоге приложения.
-Собственный сервер и аккаунт не нужны. Доступ к камере используется для
-сканирования и фотографирования карт.
+Cards and imported photos are stored in the app's private storage. MyWallet
+does not require an account or its own server. Camera access is used to scan
+and photograph cards.
 
-Для сканирования используется Google ML Kit. По [документации Google](https://developers.google.com/ml-kit/terms),
-изображения и результаты распознавания обрабатываются на устройстве и не
-отправляются в Google. При этом ML Kit отправляет технические метрики работы
-SDK и может обращаться к серверам Google. Поэтому у приложения есть разрешение
-на доступ к интернету.
+Scanning uses Google ML Kit. According to [Google's documentation](https://developers.google.com/ml-kit/terms),
+images and recognition results are processed on your device and are not sent
+to Google. However, ML Kit sends SDK performance and usage metrics and may
+contact Google servers. The app therefore includes internet access permission.
 
-Системное резервное копирование Android разрешено и зависит от настроек
-устройства. После удаления приложения его локальные данные удаляются;
-не рассчитывайте на резервную копию как на единственный способ сохранить карты.
+Android system backups are allowed and depend on your device settings.
+Uninstalling the app deletes its local data. Do not rely on system backups as
+your only way to keep your cards.
 
-MyWallet предназначен для дисконтных карт. Не сохраняйте в нём PIN-коды,
-CVV и другие секретные платёжные данные.
+MyWallet is intended for loyalty cards. Do not store PINs, CVVs, or other
+sensitive payment details in the app.
 
-Требуется Android 7.0 или новее.
+Requires Android 7.0 or later.
