@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.MyWallet" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Base.Theme.MyWallet.Scanner" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+
+        <item name="android:navigationBarColor">#0F172A</item>
+    </style>
+    <style name="Theme.MyWallet.Scanner" parent="Base.Theme.MyWallet.Scanner" />
+</resources>
