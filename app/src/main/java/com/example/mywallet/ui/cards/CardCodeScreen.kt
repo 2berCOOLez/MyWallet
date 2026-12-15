@@ -66,6 +66,7 @@ internal fun CardCodeScreen(
                 overflow = TextOverflow.Ellipsis
             )
             FavoriteCardButton(card, onToggleFavorite)
+            CardShareButton(card)
         }
         BoxWithConstraints(
             Modifier.weight(1f).fillMaxWidth().padding(horizontal = 8.dp),

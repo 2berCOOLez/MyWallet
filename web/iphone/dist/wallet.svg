@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
+  <title>Wallet — violet, mint and lime</title>
+  <desc>A geometric wallet with rounded corners, layered inserts and a mint clasp, centered on white.</desc>
+  <rect id="White-background" width="800" height="800" fill="#FFFFFF"/>
+  <g id="Wallet-logo">
+    <path id="Lime-insert" d="M300 246H518C538.987 246 556 263.013 556 284V435H262V284C262 263.013 279.013 246 300 246Z" fill="#F0F8D7" stroke="#BCD86D" stroke-width="10"/>
+    <path id="Mint-insert" d="M268 292H530C550.987 292 568 309.013 568 330V469H230V330C230 309.013 247.013 292 268 292Z" fill="#DFF8F3" stroke="#3BC7AE" stroke-width="10"/>
+    <path id="Violet-wallet" d="M264 344H338C350.15 344 360 353.85 360 366V374C360 394.987 377.013 412 398 412H412C423.148 412 434.236 410.36 444.907 407.133L490.093 393.467C500.764 390.24 511.852 388.6 523 388.6H558C570.15 388.6 580 398.45 580 410.6V502C580 530.719 556.719 554 528 554H272C243.281 554 220 530.719 220 502V388C220 363.699 239.699 344 264 344Z" fill="#FFFFFF" stroke="#7055EB" stroke-width="12"/>
+    <path id="Mint-clasp" d="M522 438H580V490H522C507.641 490 496 478.359 496 464C496 449.641 507.641 438 522 438Z" fill="#D5F46B"/>
+    <circle id="Clasp-button" cx="523" cy="464" r="8" fill="#7055EB"/>
+  </g>
+</svg>

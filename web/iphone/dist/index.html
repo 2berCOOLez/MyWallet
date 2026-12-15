@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7055eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Кошелёк">
+  <meta name="description" content="Бонусные карты под рукой. Сохраняйте карты, показывайте QR-коды и делитесь ими с близкими.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Мой кошелёк</title>
+  <script src="./vendor/bwip-js.min.js" defer></script>
+  <script src="./vendor/zxing-browser.min.js" defer></script>
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header"><h1>Мои карты</h1><button class="icon-button" id="settings-open" aria-label="Настройки"><svg><use href="#more"/></svg></button></header>
+    <div class="search"><svg aria-hidden="true"><use href="#search-icon"/></svg><input id="search" type="search" placeholder="Найти карту" aria-label="Поиск карт" autocomplete="off"></div>
+    <div class="list-heading"><div class="tabs" role="group" aria-label="Фильтр карт"><button id="all-tab" class="active" aria-pressed="true">Все карты <span id="all-count">0</span></button><button id="favorites-tab" aria-pressed="false">Избранные <span id="favorite-count">0</span></button></div></div>
+    <div id="cards" class="cards"></div>
+    <section id="empty" class="empty"><div class="empty-plus" aria-hidden="true">+</div><h3>Здесь будут твои карты</h3><p>Сканируй карту или введи номер вручную</p></section>
+    <p id="no-results" class="empty" hidden>Таких карт пока нет. Попробуйте другой поиск.</p>
+    <div class="add-bar" id="add-bar"><button class="primary" id="add">+  Добавить карту</button></div>
+  </main>
+  <dialog id="details" aria-labelledby="details-name" class="sheet">
+    <div class="handle"></div><div class="sheet-heading"><span id="details-badge" class="badge"></span><h2 id="details-name"></h2><button id="details-favorite" class="icon-button" aria-label="В избранное"><svg><use href="#star"/></svg></button><button id="share" class="icon-button" aria-label="Поделиться картой"><svg><use href="#share-icon"/></svg></button><button class="icon-button" data-close="details" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+    <div class="code-panel"><div class="canvas-wrap"><canvas id="code" aria-label="Код карты"></canvas></div><button id="copy" class="number-button" aria-label="Скопировать номер карты"><span id="details-number"></span><svg><use href="#copy-icon"/></svg></button></div>
+    <p class="hint" id="code-hint" hidden></p><div class="actions"><button id="edit" class="secondary"><svg><use href="#edit-icon"/></svg>Изменить</button><button id="delete" class="danger"><svg><use href="#trash"/></svg>Удалить</button></div>
+    <a id="download-code" class="text-button" download="card.png" hidden>Сохранить изображение кода</a>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editor-title" class="sheet">
+    <div class="handle"></div><div class="sheet-heading"><h2 id="editor-title">Новая карта</h2><button class="icon-button" data-close="editor" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+    <form id="card-form"><div class="scan-actions"><button class="secondary" type="button" id="scan"><svg><use href="#scan-icon"/></svg>Сканировать</button><button class="secondary" type="button" id="photo"><svg><use href="#image-icon"/></svg>Из фото</button></div>
+      <label>Магазин<input id="store" list="stores" required maxlength="100" placeholder="Например, Пятёрочка" autocomplete="off"></label><datalist id="stores"></datalist>
+      <label>Номер карты<input id="number" required maxlength="2048" placeholder="Введите номер или содержимое кода" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label>Формат кода<select id="format"><option value="QR">QR-код</option><option value="CODE_128">Code 128</option><option value="EAN_13">EAN-13</option><option value="EAN_8">EAN-8</option><option value="UPC_A">UPC-A</option><option value="UPC_E">UPC-E</option><option value="CODE_39">Code 39</option><option value="CODE_93">Code 93</option><option value="ITF">ITF</option><option value="CODABAR">Codabar</option></select></label>
+      <fieldset><legend>Цвет карты</legend><div id="colors" class="colors"></div></fieldset>
+      <p id="form-error" class="error" role="alert" hidden></p><button type="submit" class="primary">Сохранить карту</button>
+    </form>
+  </dialog>
+  <dialog id="scanner" aria-labelledby="scanner-title" class="sheet"><div class="sheet-heading"><h2 id="scanner-title">Сканирование</h2><button class="icon-button" data-close="scanner" aria-label="Закрыть камеру"><svg><use href="#close"/></svg></button></div><video id="camera" playsinline muted></video><p id="scan-status" class="hint">Наведите камеру на QR- или штрихкод.</p><button id="scan-photo" class="secondary">Выбрать фото</button></dialog>
+  <dialog id="settings" aria-labelledby="settings-title" class="sheet"><div class="handle"></div><div class="sheet-heading"><h2 id="settings-title">Ваш кошелёк</h2><button class="icon-button" data-close="settings" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div><div class="settings-content"><section><h3>На экран «Домой»</h3><p>Откройте кошелёк в Safari, нажмите «Поделиться», затем «На экран “Домой”». Открывайте его с иконки, как обычное приложение.</p></section><section><h3>Резервная копия</h3><p>Карты сохранены только в этом браузере. Очистка данных сайта удалит их. Сохраните копию, чтобы перенести карты или восстановить их.</p><button id="export" class="secondary">Сохранить копию карт</button><button id="import" class="secondary">Восстановить из файла</button></section><p id="offline-status" class="hint">Подготовка к работе без интернета…</p><p class="hint">Отдельный кошелёк для этого устройства. Синхронизации с Android пока нет.</p></div></dialog>
+  <input id="photo-file" type="file" accept="image/*" hidden><input id="backup-file" type="file" accept="application/json,.json" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="error">Для работы кошелька включите JavaScript в настройках Safari.</p></noscript>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9Z"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="share-icon" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+    <symbol id="edit-icon" viewBox="0 0 24 24"><path d="m15 4 5 5M4 15 16 3l5 5L9 20l-6 1Z"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 3h6M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="scan-icon" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 7v10m3-10v10m4-10v10m3-10v10"/></symbol>
+    <symbol id="image-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+  </defs></svg>
+</body></html>

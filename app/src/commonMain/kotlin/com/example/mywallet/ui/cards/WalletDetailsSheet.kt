@@ -44,7 +44,8 @@ internal fun WalletDetailsSheet(
     badgeLabel: String, customColorIndex: Int?,
     favorite: Boolean, favoriteLabel: String, onToggleFavorite: () -> Unit,
     onDismiss: () -> Unit, onEdit: () -> Unit, onDelete: () -> Unit,
-    barcode: @Composable (Modifier) -> Unit, modifier: Modifier = Modifier, photos: @Composable () -> Unit = {}
+    barcode: @Composable (Modifier) -> Unit, modifier: Modifier = Modifier, photos: @Composable () -> Unit = {},
+    shareAction: @Composable () -> Unit = {}
 ) {
     val clipboard = LocalClipboardManager.current
     ModalBottomSheet(onDismissRequest = onDismiss, modifier = modifier, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -65,6 +66,7 @@ internal fun WalletDetailsSheet(
                     Text(storeName, modifier = Modifier.weight(1f), fontSize = 22.sp, fontWeight = FontWeight.Bold,
                         color = WalletColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 40.dp) {
+                        shareAction()
                         IconToggleButton(checked = favorite, onCheckedChange = { onToggleFavorite() },
                             modifier = Modifier.size(40.dp).background(Color(0xFFF1F5F9), CircleShape)
                                 .semantics { contentDescription = favoriteLabel }) {

@@ -68,6 +68,7 @@ class CardDetailsSheetTest {
     @Test fun qrIsReadableAndCopyKeepsLeadingZeros() {
         showCard()
         assertCodeDecodes()
+        compose.onNodeWithContentDescription("Поделиться картой").assertIsDisplayed().assertHasClickAction()
         compose.onNodeWithText("Назад").assertDoesNotExist()
         assertSingleLineAction("Изменить")
         assertSingleLineAction("Удалить")

@@ -60,6 +60,31 @@ class PublicReleaseTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     release.check_sources(["Config.kt"])
 
+    def test_service_tokens_and_database_passwords_are_rejected_without_disclosure(self):
+        examples = [
+            "sk-proj-" + "a" * 30,
+            "npm_" + "a" * 36,
+            "sb_secret_" + "a" * 30,
+            "eyJ" + "a" * 12 + ".eyJ" + "b" * 12 + "." + "c" * 30,
+            "postgresql://user:" + "private-value" + "@db.example.org/wallet",
+        ]
+        for value in examples:
+            with self.subTest(prefix=value[:6]):
+                self.write("Config.kt", value.encode())
+                with self.assertRaises(ValueError) as caught:
+                    release.check_sources(["Config.kt"])
+                self.assertNotIn(value, str(caught.exception))
+
+    def test_local_web_deployment_and_dependencies_are_excluded(self):
+        self.write("web/iphone/.gitignore", b".openai/\nnode_modules/\n")
+        self.write("web/iphone/.openai/hosting.json", b"private deployment binding")
+        self.write("web/iphone/node_modules/example/local.txt", b"dependency cache")
+        self.write("web/iphone/dist/index.html", b"<!doctype html>")
+        paths = release.source_paths()
+        self.assertIn("web/iphone/dist/index.html", paths)
+        self.assertNotIn("web/iphone/.openai/hosting.json", paths)
+        self.assertNotIn("web/iphone/node_modules/example/local.txt", paths)
+
     def test_symlinks_and_unknown_binary_files_are_rejected(self):
         self.write("data.bin", b"\x00\xff")
         (self.root / "linked.txt").symlink_to(self.root / "data.bin")

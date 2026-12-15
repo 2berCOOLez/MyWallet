@@ -34,6 +34,8 @@
     <string name="move_down">"Переместить ниже"</string>
     <string name="code_description">"%1$s, карта %2$s"</string>
     <string name="code_failed">"Не удалось создать код для этого номера"</string>
+    <string name="share_card">Поделиться картой</string>
+    <string name="share_card_failed">Не удалось поделиться картой. Попробуй ещё раз.</string>
     <string name="camera_permission_denied">"Разреши доступ к камере в настройках приложения или выбери ручной ввод."</string>
     <string name="card_deleted">"Карта «%1$s» удалена"</string>
     <string name="undo">"Отменить"</string>

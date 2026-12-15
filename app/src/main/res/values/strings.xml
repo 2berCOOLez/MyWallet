@@ -34,6 +34,8 @@
     <string name="move_down">"Move down"</string>
     <string name="code_description">"%1$s, card from %2$s"</string>
     <string name="code_failed">"Could not generate a code for this number"</string>
+    <string name="share_card">Share card</string>
+    <string name="share_card_failed">Could not share the card. Try again.</string>
     <string name="camera_permission_denied">"Allow camera access in the app settings or enter the number manually."</string>
     <string name="card_deleted">"Card “%1$s” deleted"</string>
     <string name="undo">"Undo"</string>

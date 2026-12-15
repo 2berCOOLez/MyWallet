@@ -44,3 +44,12 @@ MyWallet is intended for loyalty cards. Do not store PINs, CVVs, or other
 sensitive payment details in the app.
 
 Requires Android 7.0 or later.
+
+## iPhone web app
+
+An independent web version is available in [web/iphone](web/iphone/README.md).
+It follows the Android card list design and supports QR codes, barcodes,
+favorites, camera and photo scanning, image sharing, and JSON backups.
+Cards stay in the browser on that device; there is no Android synchronization.
+Serve its `dist/` directory over HTTPS, then add it to the iPhone Home Screen
+from Safari. Camera and native sharing behavior should be verified on an iPhone.

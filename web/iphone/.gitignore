@@ -1,0 +1,7 @@
+node_modules/
+.sites-local/
+.openai/
+.sites-runtime/
+.sites-checkout/
+.sites-checkout-*/
+*.tar.gz

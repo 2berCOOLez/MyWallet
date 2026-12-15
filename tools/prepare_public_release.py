@@ -13,7 +13,13 @@ PATTERNS = {
     "private key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"),
     "access token": re.compile(
         r"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|"
-        r"AKIA[A-Z0-9]{16}|AIza[A-Za-z0-9_-]{35}|xox[baprs]-[A-Za-z0-9-]{20,}"
+        r"(?:AKIA|ASIA)[A-Z0-9]{16}|AIza[A-Za-z0-9_-]{35}|xox[baprs]-[A-Za-z0-9-]{20,}|"
+        r"sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{20,}|hf_[A-Za-z0-9]{25,}|"
+        r"npm_[A-Za-z0-9]{30,}|sb_secret_[A-Za-z0-9_-]{20,}|sk_live_[A-Za-z0-9]{20,}"
+    ),
+    "JWT": re.compile(r"eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{16,}"),
+    "credential in URL": re.compile(
+        r"(?i)(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|https?)://[^\s/:]+:[^\s/@]+@"
     ),
     "personal path": re.compile(r"/(?:Users|home)/[^/\s]+|[A-Z]:\\Users\\[^\\\s]+"),
     "email address": re.compile(r"[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
@@ -46,7 +52,12 @@ def source_paths():
     })
 
 def approved_binary_hashes():
-    approved = {}
+    # Reviewed, generated from scripts/icons.mjs; no photos or ancillary PNG metadata.
+    approved = {
+        "web/iphone/dist/icon-180.png": "6acb421ae36641178e215e45d2fdf353a1fe719d9b826c3ea6dc0781fe62cfb2",
+        "web/iphone/dist/icon-192.png": "b694e56a234277d3b3e92bae8e9e5c558514607903c11ddb357474278e28cda0",
+        "web/iphone/dist/icon-512.png": "11f67ecc786ff2a18171d4d365f15837c5fd063b454c11bac5f9177f2cc3faff",
+    }
     ocr = ROOT / "app/src/main/assets/ocr"
     for name, digest in re.findall(r"(\w+\.traineddata): ([a-f0-9]{64})", (ocr / "README.md").read_text()):
         approved[f"app/src/main/assets/ocr/{name}"] = digest

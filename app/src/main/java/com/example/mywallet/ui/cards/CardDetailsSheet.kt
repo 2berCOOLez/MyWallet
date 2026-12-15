@@ -32,6 +32,7 @@ internal fun CardDetailsSheet(
         onDismiss = onDismiss,
         onEdit = onEdit,
         onDelete = onDelete,
+        shareAction = { CardShareButton(card) },
         barcode = { modifier ->
             ScannerScreenBrightness()
             CardCodeImage(card, modifier)
